@@ -8,7 +8,8 @@ No Xcode project, no packages, no network.
 - `.canJoinAllSpaces` + `.fullScreenAuxiliary` ask macOS to show it on every Space and over full-screen apps.
 - `.nonactivatingPanel`: clicking it doesn't make floatview the active app, so your presenting app keeps
   focus. The panel still becomes the key window, so typing works.
-- The app has no menu bar (accessory app), so the panel handles Cmd+C/V/X/A/Z/R/[/]/W/Q itself.
+- The app has no menu bar (accessory app), so the panel handles Cmd+C/V/X/A/Z/R/[/]/W/Q itself. Esc is deliberately not handled: pages use it, and quitting on it
+  ended a demo by accident (0.2.0).
 - A small script injected into the page reports its `floatview-size` hint and its content height
   (a `ResizeObserver`), so the window can follow the page.
 - The page's own requests are handled: `window.open` and `target=_blank` go to the default browser,
@@ -41,7 +42,8 @@ It opens the real window and checks, in-process:
 1. window layer is the floating level; window is on a screen; Space and full-screen flags are set;
 2. the size hint sets the width and `auto` makes the height follow content;
 3. a `target=_blank` link and `window.open()` reach the app, and `alert()` reaches the app;
-4. Cmd+A, Cmd+C, Cmd+V round-trip text through the real pasteboard (your clipboard is restored after).
+4. Cmd+A, Cmd+C, Cmd+V round-trip text through the real pasteboard (your clipboard is restored after);
+5. Esc doesn't quit or hide the window.
 
 ## What is not tested
 - Over a real full-screen app or a Zoom/Teams share: the flags are set and the window is at the right

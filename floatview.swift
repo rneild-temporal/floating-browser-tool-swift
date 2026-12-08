@@ -8,7 +8,7 @@
 import Cocoa
 import WebKit
 
-let version = "0.2.0"
+let version = "0.2.1"
 
 // ---- command line -------------------------------------------------------------------------
 var urlText = "about:blank"
@@ -39,7 +39,7 @@ A page can suggest its own size:  <meta name="floatview-size" content="340x480">
 or let the height follow its content:  content="340x auto".  An explicit --size wins over the page.
 
 Drag the dark strip at the top to move the window; drag an edge to resize.
-x or Esc quits; the round arrow reloads.  Keys: Cmd+R reload, Cmd+[ and Cmd+] back and forward,
+x, Cmd+W or Cmd+Q quits; the round arrow reloads. Esc goes to the page.  Keys: Cmd+R reload, Cmd+[ and Cmd+] back and forward,
 Cmd+C/V/X/A/Z copy, paste, cut, select all, undo, Cmd+W or Cmd+Q quits.
 """
 
@@ -85,7 +85,8 @@ final class FloatingPanel: NSPanel {
     var onForward: () -> Void = {}
 
     override var canBecomeKey: Bool { true }
-    override func cancelOperation(_ sender: Any?) { NSApp.terminate(nil) }   // Esc
+    // Esc is left to the page (it closes dialogs and cancels edits), so an accidental press can't end a demo.
+    override func cancelOperation(_ sender: Any?) {}
 
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
         guard event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command,
@@ -342,6 +343,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
                     check("target=_blank link is handed on", self.events.contains("open: http://example.invalid/blank"), self.events.joined(separator: "; "))
                     check("window.open is handed on", self.events.contains("open: http://example.invalid/w"))
                     check("alert() reaches the app", self.events.contains("alert: hello from the page"))
+                    self.panel.cancelOperation(nil)          // what Esc does to a window
+                    check("Esc does not quit or hide the window", self.panel.isVisible)
 
                     // 4. Copy and paste work from the keyboard. The clipboard is put back afterwards.
                     let pb = NSPasteboard.general

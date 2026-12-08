@@ -33,7 +33,7 @@ quarantined, so macOS will refuse to run it: either build it (above) or clear th
    (see below) needs no flags.
 3. Drag it to a quiet corner, or place it from the start with `--pos` and `--screen`.
 4. Click its buttons as you talk; the windows below show the consequences.
-5. Esc closes it. Run it again before each demo: it keeps nothing between runs.
+5. Cmd+W, Cmd+Q or the ✕ closes it (Esc is left to the page). Run it again before each demo: it keeps nothing between runs.
 
 Share your screen from the windows underneath, not from the panel: it is its own window, so check once
 before a call that your screen-sharing tool includes it (not yet tried here).
@@ -54,7 +54,7 @@ before a call that your screen-sharing tool includes it (not yet tried here).
 
 - Always on top, on every Space and over full-screen apps. No Dock icon, no menu bar, no title bar.
 - Clicking it doesn't take focus from the app you're presenting, but typing and pasting work.
-- Drag the dark strip to move it; drag an edge to resize. ✕ or Esc quits, ↻ reloads.
+- Drag the dark strip to move it; drag an edge to resize. ✕, Cmd+W or Cmd+Q quits, ↻ reloads. Esc goes to the page, so it can't end a demo by accident.
 - Keys: Cmd+R reload, Cmd+[ and Cmd+] back and forward, Cmd+C/V/X/A/Z, Cmd+W or Cmd+Q quits.
 - `target="_blank"` links and `window.open()` open in your default browser (a demo's "see its history"
   link opens the Temporal UI beside the panel). `alert()` and `confirm()` show as a sheet.
